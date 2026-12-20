@@ -21,6 +21,11 @@ I'm interested in research assistant roles and research-focused programs in thes
 
 ## Projects
 
+### [Crypto Market Data Feed Normalizer](https://github.com/thaenandarhtet-iris/crypto-feed-normalizer)
+Connects to the live WebSocket feeds of Coinbase, Kraken and Binance.US and turns their trades, quotes and Kraken L2 book updates into one schema in hourly Parquet files, checking the data as it arrives. Over a 7-day run on a cloud VM it normalized 700M rows with 0 dropped, matched 495M Kraken book updates against the exchange's CRC32 checksums, and caught real feed problems: a 7-minute Kraken book freeze behind a healthy connection, and 101 trades Kraken never sent. Every raw message is kept, and a full day replayed through the same code matched the live output row for row (98.4M rows).
+
+`Python` `asyncio` `WebSockets` `Parquet` `DuckDB` `Docker` `pytest`
+
 ### [SaaS Subscription Analytics Pipeline](https://github.com/thaenandarhtet-iris/saas-analytics-pipeline)
 dbt + DuckDB pipeline modelling three years of subscription revenue: SCD Type 2 subscriptions, one shared customer-by-month model behind every monthly metric, an MRR bridge that reconciles exactly to the month-end snapshot, churn and cohort retention, and a [Tableau Public dashboard](https://public.tableau.com/app/profile/iris.htet/viz/saas-analytics-dashboard/Dashboard). 14 models and 59 data tests, plus 13 pytest tests that check the data generator produces the patterns it was configured with, all run in CI on every push.
 
@@ -41,7 +46,7 @@ Prophet forecasts for 500 retail SKUs (11.6% error vs 21.3% for a naive baseline
 ## Tools
 
 **Languages:** SQL, Python
-**Data engineering:** dbt, DuckDB, MySQL, data testing, CI/CD with GitHub Actions, Docker
+**Data engineering:** dbt, DuckDB, MySQL, Parquet, streaming ingestion (asyncio, WebSockets), data testing, CI/CD with GitHub Actions, Docker
 **Analysis:** pandas, Prophet, time series forecasting, regression, difference-in-differences
 **LLMs:** Claude API, prompt design, evaluation with gold sets and ablations
 **Data collection:** REST APIs, Selenium, scheduled scrapes
