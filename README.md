@@ -2,22 +2,21 @@
 
 **Industrial Engineering student at Georgia Tech**, concentrating in Data Science and Analytics and exploring the AI and Operations Research for Decision Making concentration. Currently minoring in Mathematics.
 
-I build tested data pipelines and models that turn raw data into numbers people can trust, and I check that they reconcile. I'm now looking for research opportunities where I can ask harder questions of data, not just report on it.
+I build tested data pipelines, models and analyses that turn raw data into numbers people can trust, and I check that they reconcile. My projects range from live market data feeds and point-in-time financial data to analytics engineering, forecasting and LLM evaluation.
 
-- Modelling with dbt and SQL: dimensional models, slowly changing dimensions, metrics that reconcile
+I'm looking for internships in **data engineering, data science and analytics, quantitative and financial data, and research**.
+
 - Pipelines that run end to end from one command, with data tests and CI on every push
-- Python for ingestion, forecasting, causal estimates and tooling; Tableau for the last mile
+- Streaming and batch ingestion in Python: WebSocket feeds, APIs, filings, scrapes
+- Modelling with dbt and SQL: dimensional models, slowly changing dimensions, point-in-time joins
+- Analysis that informs decisions: forecasting, causal estimates, model evaluation
 
-## Research interests
+## Interests
 
-The questions my projects keep running into, and the ones I want to study properly:
-
-- **Evaluating LLM systems:** how to measure when a model is right, where it fails, and why. In TalkToData, a small ablation showed that guessed category codes caused every miss; I want to find failure modes like that automatically and at scale.
-- **Causal inference from observational data:** estimating promotion lift and price elasticity when prices weren't set at random, and being honest about when the estimates can't be trusted.
-- **Forecasting under uncertainty:** turning forecast error into decisions, such as how much safety stock to hold, and understanding why methods that work on smooth data fall apart on sparse, intermittent demand.
-- **Data quality and validation:** tests that prove a pipeline recovers what is known to be in the data, so the numbers coming out can be trusted.
-
-I'm interested in research assistant roles and research-focused programs in these areas. If you're working on something related, I'd be glad to hear from you.
+- **Market and financial data:** feeds you can prove complete, and historical data with no look-ahead.
+- **Data quality and validation:** tests that show a pipeline recovers what is known to be in the data.
+- **Forecasting and causal inference:** turning forecast error into decisions, and estimating effects like promotion lift when prices weren't set at random.
+- **Evaluating LLM systems:** measuring when a model is right, where it fails, and why.
 
 ## Projects
 
@@ -25,6 +24,11 @@ I'm interested in research assistant roles and research-focused programs in thes
 Connects to the live WebSocket feeds of Coinbase, Kraken and Binance.US and turns their trades, quotes and Kraken L2 book updates into one schema in hourly Parquet files, checking the data as it arrives. Over a 7-day run on a cloud VM it normalized 700M rows with 0 dropped, matched 495M Kraken book updates against the exchange's CRC32 checksums, and caught real feed problems: a 7-minute Kraken book freeze behind a healthy connection, and 101 trades Kraken never sent. Every raw message is kept, and a full day replayed through the same code matched the live output row for row (98.4M rows).
 
 `Python` `asyncio` `WebSockets` `Parquet` `DuckDB` `Docker` `pytest`
+
+### [Point-in-Time Equity Warehouse](https://github.com/thaenandarhtet-iris/pit-equity-warehouse)
+A daily feature warehouse built from SEC XBRL filings and Tiingo prices for a sampled S&P 500 history that keeps the companies that left the index. Every value is keyed to the day it became public, so a backtest can't see the future. Built the naive way for comparison, 67% of feature rows cite a filing that wasn't public yet or differ from the point-in-time value, with a median look-ahead of 373 days. It handles 9,006 restated values point-in-time, and a dbt test fails on any look-ahead.
+
+`dbt` `DuckDB` `SQL` `Python` `SEC EDGAR` `pytest`
 
 ### [SaaS Subscription Analytics Pipeline](https://github.com/thaenandarhtet-iris/saas-analytics-pipeline)
 dbt + DuckDB pipeline modelling three years of subscription revenue: SCD Type 2 subscriptions, one shared customer-by-month model behind every monthly metric, an MRR bridge that reconciles exactly to the month-end snapshot, churn and cohort retention, and a [Tableau Public dashboard](https://public.tableau.com/app/profile/iris.htet/viz/saas-analytics-dashboard/Dashboard). 14 models and 59 data tests, plus 13 pytest tests that check the data generator produces the patterns it was configured with, all run in CI on every push.
@@ -47,8 +51,8 @@ Prophet forecasts for 500 retail SKUs (11.6% error vs 21.3% for a naive baseline
 
 **Languages:** SQL, Python
 **Data engineering:** dbt, DuckDB, MySQL, Parquet, streaming ingestion (asyncio, WebSockets), data testing, CI/CD with GitHub Actions, Docker
-**Analysis:** pandas, Prophet, time series forecasting, regression, difference-in-differences
+**Analysis:** pandas, Prophet, time series forecasting, regression, difference-in-differences, backtesting
 **LLMs:** Claude API, prompt design, evaluation with gold sets and ablations
-**Data collection:** REST APIs, Selenium, scheduled scrapes
+**Data collection:** WebSocket feeds, REST APIs, SEC filings, Selenium, scheduled scrapes
 **Visualisation:** Tableau, Streamlit, matplotlib
 **Engineering practice:** Git, pytest, reproducible one-command pipelines
